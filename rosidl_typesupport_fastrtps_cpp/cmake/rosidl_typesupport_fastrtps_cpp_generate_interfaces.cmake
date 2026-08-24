@@ -143,6 +143,14 @@ set(_target_suffix "__rosidl_typesupport_fastrtps_cpp")
 # Create a library that builds the generated files
 add_library(${rosidl_generate_interfaces_TARGET}${_target_suffix} ${rosidl_typesupport_fastrtps_cpp_LIBRARY_TYPE}
   ${_generated_files})
+# See rosidl_typesupport_fastrtps_c: many small generated translation units,
+# and a largely fixed per step cost.  Override with
+# -DROSIDL_GENERATED_UNITY_BUILD=OFF.
+if(NOT DEFINED ROSIDL_GENERATED_UNITY_BUILD)
+  set(ROSIDL_GENERATED_UNITY_BUILD ON)
+endif()
+set_target_properties(${rosidl_generate_interfaces_TARGET}${_target_suffix}
+  PROPERTIES UNITY_BUILD ${ROSIDL_GENERATED_UNITY_BUILD})
 
 # Change output library name if asked to
 if(rosidl_generate_interfaces_LIBRARY_NAME)
